@@ -1,4 +1,4 @@
-"""Modelos da saída de validaçêo."""
+"""Modelos da saída de validação."""
 
 from __future__ import annotations
 

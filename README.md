@@ -1,4 +1,4 @@
-[![arckhe-inemaengenhariacivil — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaengenhariacivil/)
+[![arckhe-engenhariacivil — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-engenhariacivil/)
 
 # ARCKHÉ AI Engenharia Civil — Plataforma de Agentes de IA
 

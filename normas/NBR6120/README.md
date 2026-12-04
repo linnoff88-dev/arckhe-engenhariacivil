@@ -3,7 +3,7 @@
 ## Metadados
 
 - **Código:** ABNT NBR 6120
-- **Ediçêo:** 2019 (3ª ediçêo)
+- **Edição:** 2019 (3ª edição)
 - **Título:** Ações para o cálculo de estruturas de edificações
 - **Status:** Em vigor
 - **Substitui:** NBR 6120:1980

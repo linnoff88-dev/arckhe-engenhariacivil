@@ -1,4 +1,4 @@
-"""Verificaçêo física — limites razoáveis de cada grandeza."""
+"""Verificação física — limites razoáveis de cada grandeza."""
 
 from __future__ import annotations
 

@@ -1,10 +1,10 @@
 # MEMORIAL DE CÁLCULO
 
 **Projeto:** [Nome do Projeto]
-**Elemento:** [Identificaçêo do Elemento]
+**Elemento:** [Identificação do Elemento]
 **Responsável Técnico:** [Nome / CREA]
 **Data:** [Data]
-**Revisêo:** [0]
+**Revisão:** [0]
 
 ---
 
@@ -12,8 +12,8 @@
 
 | Item | Valor |
 |------|-------|
-| Localizaçêo | — |
-| Classe de agressividade | CA-II (urbano padrêo) |
+| Localização | — |
+| Classe de agressividade | CA-II (urbano padrão) |
 | Vida útil de projeto | 50 anos |
 
 ---
@@ -38,7 +38,7 @@
 
 ## 4. Ações e Combinações
 
-| Açêo | Valor Característico | γ_f | Valor de Cálculo |
+| Ação | Valor Característico | γ_f | Valor de Cálculo |
 |------|---------------------|-----|-----------------|
 | Permanente | — | 1,4 | — |
 | Variável | — | 1,4 | — |
@@ -69,9 +69,9 @@
 
 ---
 
-## 7. Conclusêo
+## 7. Conclusão
 
-[Síntese dos resultados e adequaçêo normativa]
+[Síntese dos resultados e adequação normativa]
 
 ---
 

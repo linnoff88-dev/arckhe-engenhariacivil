@@ -5,12 +5,12 @@
 ```
 ARCKHÉengenhariacivil/
 │
-├── CLAUDE.md                        # Configuraçêo Claude Code
-├── README.md                        # Introduçêo ao projeto
+├── CLAUDE.md                        # Configuração Claude Code
+├── README.md                        # Introdução ao projeto
 ├── pyproject.toml                   # Dependências Python
 ├── .gitignore
 │
-├── docs/                            # Documentaçêo (esta pasta)
+├── docs/                            # Documentação (esta pasta)
 │   ├── 00-visao-geral.md
 │   ├── 01-arquitetura.md
 │   ├── 02-estrutura-diretorios.md
@@ -179,7 +179,7 @@ ARCKHÉengenhariacivil/
 
 ## Convenções de Nomenclatura
 
-| Componente | Convençêo | Exemplo |
+| Componente | Convenção | Exemplo |
 |------------|-----------|---------|
 | Agentes | kebab-case | `concrete-beam` |
 | Módulos Python | snake_case | `bearing_capacity.py` |
