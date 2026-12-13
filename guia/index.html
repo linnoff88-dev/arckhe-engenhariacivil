@@ -83,8 +83,8 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <p>é não-confiável (confiabilidade pode cair abaixo de 10% em problemas de engenharia</p>
 <p>estrutural), enquanto <strong>delegar o cálculo a uma ferramenta determinística</strong> leva a</p>
 <p>confiabilidade a mais de 99%. O racional completo está em</p>
-<p><a href="docs/13-avaliacao-viabilidade.md"><code>docs/13-avaliacao-viabilidade.md</code></a>.</p>
-<p>Consequências práticas, codificadas como regras invioláveis (ver <a href="CLAUDE.md"><code>CLAUDE.md</code></a>):</p>
+<p><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
+<p>Consequências práticas, codificadas como regras invioláveis (ver <a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>):</p>
 <p>1. <strong>Toda aritmética vai para Python via MCP</strong> — o LLM nunca soma, multiplica ou interpola.</p>
 <p>2. <strong>Unidades são sempre verificadas com <code>pint</code></strong> antes de qualquer operação.</p>
 <p>3. <strong>Todo cálculo passa pela camada de validação</strong> antes de ser apresentado.</p>
@@ -105,7 +105,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <li><strong>Verificação cruzada</strong> de resultados de outro software.</li>
 </ul>
 <p>O posicionamento honesto e suas razões (mercado, academia, profissão no Brasil) estão em</p>
-<p><a href="docs/13-avaliacao-viabilidade.md"><code>docs/13-avaliacao-viabilidade.md</code></a>.</p>
+<p><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
 <h2>Arquitetura</h2>
 <p>Quatro camadas, com responsabilidades separadas:</p>
 <pre>
@@ -135,7 +135,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <p><code>solve_*</code> roda o cálculo no núcleo Python → a validação obrigatória verifica unidades,</p>
 <p>física, norma e equilíbrio → o memorial é gerado com o disclaimer → o agente explica cada</p>
 <p>etapa e só apresenta como solução final se a validação aprovou.</p>
-<p>Detalhes em <a href="docs/01-arquitetura.md"><code>docs/01-arquitetura.md</code></a>.</p>
+<p>Detalhes em <a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
 <h2>Domínios e cálculos</h2>
 <p>18 cálculos, cada um com um orquestrador <code>solve_*</code> (a fronteira testável em</p>
 <p><code>lib/service.py</code>) e uma ferramenta MCP correspondente. Resumo por domínio:</p>
@@ -150,7 +150,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <tr><th>**Suporte**</th><th>cargas, combinações, consulta/interpolação de norma, memória de projeto, relatório</th><th>NBR 6120, NBR 8681</th></tr>
 </table>
 <p>➡️ <strong>Lista exaustiva</strong> (com cada <code>solve_*</code>, ferramenta MCP e norma): consulte o</p>
-<p><a href="docs/14-catalogo-calculos.md"><strong>Catálogo de Cálculos</strong> — <code>docs/14-catalogo-calculos.md</code></a>.</p>
+<p><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><strong>Catálogo de Cálculos</strong> — <code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
 <p>A fonte de verdade que o agente consulta em tempo de execução é a ferramenta MCP</p>
 <p><code>listar_capacidades</code>.</p>
 <h2>Início rápido</h2>
@@ -206,7 +206,7 @@ print(bundle[&quot;memorial_markdown&quot;])      # memorial completo, em Markdo
 <p>Quando <code>aprovado</code> é <code>False</code>, o resultado <strong>não</strong> deve ser apresentado como solução final:</p>
 <p>o agente aponta o que reprovou (em <code>validacao.checks</code>) e orienta o ajuste.</p>
 <h3>c) Exemplos prontos</h3>
-<p>A pasta <a href="examples/"><code>examples/</code></a> traz casos resolvidos pela própria engine (cada um com</p>
+<p>A pasta <a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a> traz casos resolvidos pela própria engine (cada um com</p>
 <p><code>README.md</code> do problema + <code>solution.md</code> gerado): <code>viga-simples</code>, <code>pilar-esbelto</code>,</p>
 <p><code>sapata-isolada</code>, <code>muro-arrimo</code>, <code>estaca-spt</code>, <code>rede-agua</code>, <code>pilar-metalico</code>,</p>
 <p><code>ligacao-parafusada</code>, <code>pavimento-flexivel</code>, <code>terraplenagem</code>, <code>talude</code>, <code>orcamento-viga</code>.</p>
@@ -217,7 +217,7 @@ print(bundle[&quot;memorial_markdown&quot;])      # memorial completo, em Markdo
 <p>3. <strong>Normativa</strong> — limites prescritos (ex.: <code>As ≥ As,mín</code>, <code>As ≤ As,máx</code>, ductilidade, FS).</p>
 <p>4. <strong>Equilíbrio</strong> — somatório de forças/momentos (ex.: <code>Rcc ≈ Rst</code> na seção).</p>
 <p>Cada verificação devolve <code>ok</code> / <code>warning</code> / <code>fail</code>; um único <code>fail</code> reprova o cálculo.</p>
-<p>Detalhes em <a href="docs/08-validacao-calculos.md"><code>docs/08-validacao-calculos.md</code></a>.</p>
+<p>Detalhes em <a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
 <h2>Responsabilidade técnica</h2>
 <p>Todo memorial termina com o aviso obrigatório:</p>
 <p>> ⚠️ <strong>RESPONSABILIDADE TÉCNICA</strong> — Este cálculo é uma ferramenta de suporte à decisão de</p>
@@ -250,7 +250,7 @@ inemaengenhariacivil/
 ├── normas/                    # NBR 6118/6120/6122/7190/8800 (READMEs + tabelas JSON)
 ├── data/sinapi_amostra.csv    # base de preços ILUSTRATIVA
 ├── docs/                      # arquitetura, validação, fases, catálogo, viabilidade…
-├── examples/                  # casos resolvidos pela engine (README + solution.md)
+├── https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/                  # casos resolvidos pela engine (README + solution.md)
 ├── templates/ · checklists/ · workflows/
 └── tests/                     # unit/ (núcleos) + integration/ (E2E por domínio)
 </pre>
@@ -261,7 +261,7 @@ inemaengenhariacivil/
 <p><code>water-supply</code>, <code>sewage</code>, <code>steel</code>, <code>norms</code>, <code>budget</code>, <code>report</code>, <code>pavement</code>, <code>earthwork</code>,</p>
 <p><code>slope-stability</code>. Todos seguem o mesmo contrato: **interpretar, chamar a ferramenta MCP,</p>
 <p>explicar, validar e nunca inventar número**. Como criar um agente:</p>
-<p><a href="docs/10-como-adicionar-agente.md"><code>docs/10-como-adicionar-agente.md</code></a>.</p>
+<p><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
 <h2>Testes e qualidade</h2>
 <pre>
 uv run pytest -q                                  # 359 testes (unit + E2E)
@@ -280,8 +280,8 @@ uv run python mcp/calc-server/server.py --selftest  # smoke da engine ponta a po
 <h2>Como contribuir</h2>
 <p>Adicionar um cálculo é uma <strong>fatia vertical</strong>: núcleo Pydantic + validador + memorial +</p>
 <p><code>solve_*</code> no service + ferramenta MCP + <code>SKILL.md</code> do agente — <strong>tudo com TDD</strong>. O passo a</p>
-<p>passo está em <a href="CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> e</p>
-<p><a href="docs/11-como-adicionar-skill.md"><code>docs/11-como-adicionar-skill.md</code></a>.</p>
+<p>passo está em <a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a> e</p>
+<p><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>.</p>
 <h2>Limitações</h2>
 <p>A engine usa <strong>métodos consagrados, porém simplificados e documentados</strong>. Hoje ficam</p>
 <p><strong>fora de escopo</strong> (o agente se abstém):</p>
@@ -295,7 +295,7 @@ uv run python mcp/calc-server/server.py --selftest  # smoke da engine ponta a po
 <p>Os preços da base SINAPI são <strong>amostra ilustrativa</strong> (<code>data/sinapi_amostra.csv</code>) e devem</p>
 <p>ser substituídos pela tabela vigente/regional. A busca em normas é <strong>léxica</strong>, não semântica.</p>
 <h2>Roadmap (fases)</h2>
-<p>Todas as fases do plano (<a href="docs/06-fases-implementacao.md"><code>docs/06-fases-implementacao.md</code></a>)</p>
+<p>Todas as fases do plano (<a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/"><code>https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/</code></a>)</p>
 <p>estão <strong>concluídas</strong>:</p>
 <table>
 <tr><th>Versão</th><th>Fase</th><th>Entrega</th></tr>
