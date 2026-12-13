@@ -1,4 +1,4 @@
-# INEMA Engenharia Civil — Plataforma de Agentes de IA
+# ARCKHÉ AI Engenharia Civil — Plataforma de Agentes de IA
 
 Plataforma de **agentes de IA para cálculos de engenharia civil**, construída sobre
 Claude Code. O agente conversa em linguagem natural, interpreta o problema, escolhe o
@@ -333,4 +333,4 @@ DNER/DNIT (pavimentação). As tabelas usadas estão em `normas/<NORMA>/tables/*
 
 ## Licença
 
-Uso interno INEMA Engenharia Civil.
+Uso interno ARCKHÉ AI Engenharia Civil.

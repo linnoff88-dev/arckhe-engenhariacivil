@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCKHÉ AI Engenharia Civil — Plataforma de Agentes de IA — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>ARCKHÉ AI Engenharia Civil — Plataforma de Agentes de IA</h1><p>Plataforma de agentes de IA para cálculos de engenharia civil, construída sobre</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/">Guia</a></div>
+<div class="wrap">
+<h1>ARCKHÉ AI Engenharia Civil — Plataforma de Agentes de IA</h1>
+<p>Plataforma de <strong>agentes de IA para cálculos de engenharia civil</strong>, construída sobre</p>
+<p>Claude Code. O agente conversa em linguagem natural, interpreta o problema, escolhe o</p>
+<p>método normativo e <strong>delega toda a aritmética a uma engine determinística em Python</strong> —</p>
+<p>que valida o resultado e gera o memorial de cálculo com o devido aviso de</p>
+<p>responsabilidade técnica.</p>
+<p>> <strong>Estado:</strong> <code>v1.0.0</code> — Fases 1 a 6 concluídas · <strong>359 testes</strong> verdes (334 unitários +</p>
+<p>> 25 E2E) · <code>ruff</code> limpo · <code>--selftest</code> do MCP server OK · 18 domínios de cálculo.</p>
+<p>---</p>
+<h2>Índice</h2>
+<p>1. <a href="#o-que-é">O que é</a></p>
+<p>2. <a href="#princípio-central">Princípio central</a></p>
+<p>3. <a href="#por-que-existe-escopo-e-limites">Por que existe (escopo e limites)</a></p>
+<p>4. <a href="#arquitetura">Arquitetura</a></p>
+<p>5. <a href="#domínios-e-cálculos">Domínios e cálculos</a></p>
+<p>6. <a href="#início-rápido">Início rápido</a></p>
+<p>7. <a href="#como-usar">Como usar</a></p>
+<p>8. <a href="#pipeline-de-validação">Pipeline de validação</a></p>
+<p>9. <a href="#responsabilidade-técnica">Responsabilidade técnica</a></p>
+<p>10. <a href="#estrutura-do-projeto">Estrutura do projeto</a></p>
+<p>11. <a href="#agentes">Agentes</a></p>
+<p>12. <a href="#testes-e-qualidade">Testes e qualidade</a></p>
+<p>13. <a href="#como-contribuir">Como contribuir</a></p>
+<p>14. <a href="#limitações">Limitações</a></p>
+<p>15. <a href="#roadmap-fases">Roadmap (fases)</a></p>
+<p>16. <a href="#referências-normativas">Referências normativas</a></p>
+<p>17. <a href="#licença">Licença</a></p>
+<p>---</p>
+<h2>O que é</h2>
+<p>Uma plataforma onde <strong>engenheiros conversam com agentes de IA</strong> para resolver cálculos de</p>
+<p>engenharia civil — concreto armado, fundações, geotecnia, hidráulica, estruturas</p>
+<p>metálicas, pavimentação, terraplenagem, taludes e orçamento. Cada cálculo entrega:</p>
+<ul>
+<li>o <strong>resultado estruturado</strong> (dados validados),</li>
+<li>um <strong>relatório de validação</strong> automática (4 verificações independentes),</li>
+<li>um <strong>memorial de cálculo</strong> em Markdown, passo a passo,</li>
+<li>o <strong>aviso de responsabilidade técnica</strong> obrigatório.</li>
+</ul>
+<p>A IA cuida da parte que ela faz bem — **entender o problema, escolher o método, explicar</p>
+<p>e documentar**. O número em si nunca sai do modelo de linguagem: sai do Python.</p>
+<h2>Princípio central</h2>
+<p>> <strong>LLMs não fazem contas. Python faz contas. LLMs orquestram, interpretam e documentam.</strong></p>
+<p>Essa não é uma preferência estética — é a decisão de arquitetura que torna a plataforma</p>
+<p>defensável. A literatura científica de ponta mostra que um LLM calculando "de cabeça"</p>
+<p>é não-confiável (confiabilidade pode cair abaixo de 10% em problemas de engenharia</p>
+<p>estrutural), enquanto <strong>delegar o cálculo a uma ferramenta determinística</strong> leva a</p>
+<p>confiabilidade a mais de 99%. O racional completo está em</p>
+<p><a href="docs/13-avaliacao-viabilidade.md"><code>docs/13-avaliacao-viabilidade.md</code></a>.</p>
+<p>Consequências práticas, codificadas como regras invioláveis (ver <a href="CLAUDE.md"><code>CLAUDE.md</code></a>):</p>
+<p>1. <strong>Toda aritmética vai para Python via MCP</strong> — o LLM nunca soma, multiplica ou interpola.</p>
+<p>2. <strong>Unidades são sempre verificadas com <code>pint</code></strong> antes de qualquer operação.</p>
+<p>3. <strong>Todo cálculo passa pela camada de validação</strong> antes de ser apresentado.</p>
+<p>4. <strong>Abstenção:</strong> se não existe ferramenta para o pedido, o agente <strong>diz que não pode</strong> —</p>
+<p>nunca inventa um número.</p>
+<p>5. <strong>Todo resultado carrega o aviso de responsabilidade técnica.</strong></p>
+<h2>Por que existe (escopo e limites)</h2>
+<p>Esta plataforma é um **copiloto de apoio à engenharia — voltado a educação, pesquisa e</p>
+<p>verificação cruzada.<strong> Ela </strong>não substitui**:</p>
+<ul>
+<li>o software de cálculo consagrado (TQS, Eberick/AltoQi, SAP2000, Robot);</li>
+<li>a responsabilidade técnica do engenheiro, formalizada via <strong>ART</strong>.</li>
+</ul>
+<p>Onde ela agrega valor real:</p>
+<ul>
+<li><strong>Ensino e prototipagem</strong> — interface em linguagem natural + memória de cálculo explicada.</li>
+<li><strong>Camada anti-erro-humano</strong> — checagem de unidades, seleção de fórmula e consulta a normas.</li>
+<li><strong>Verificação cruzada</strong> de resultados de outro software.</li>
+</ul>
+<p>O posicionamento honesto e suas razões (mercado, academia, profissão no Brasil) estão em</p>
+<p><a href="docs/13-avaliacao-viabilidade.md"><code>docs/13-avaliacao-viabilidade.md</code></a>.</p>
+<h2>Arquitetura</h2>
+<p>Quatro camadas, com responsabilidades separadas:</p>
+<pre>
+┌──────────────────────────────────────────────────────────────┐
+│  USUÁRIO / ENGENHEIRO  — linguagem natural                    │
+└───────────────────────────┬──────────────────────────────────┘
+                            │
+┌───────────────────────────▼──────────────────────────────────┐
+│  AGENTES (Claude Code / SKILL.md)                             │
+│  orchestrator → especialista (concrete, foundations, steel…)  │
+│  interpreta · escolhe método · explica · NUNCA calcula        │
+└───────────────────────────┬──────────────────────────────────┘
+                            │  chama ferramenta MCP
+┌───────────────────────────▼──────────────────────────────────┐
+│  MCP SERVER  (mcp/calc-server/server.py)                      │
+│  ferramentas finas → orquestradores solve_* (lib/service.py)  │
+└───────────────────────────┬──────────────────────────────────┘
+                            │
+┌───────────────────────────▼──────────────────────────────────┐
+│  ENGINE PYTHON (determinística)                               │
+│  cálculo (lib/&lt;domínio&gt;) → VALIDAÇÃO (lib/validators)         │
+│                          → MEMORIAL (lib/reporting)           │
+│  unidades pint · modelos Pydantic · aviso de responsabilidade │
+└──────────────────────────────────────────────────────────────┘
+</pre>
+<p><strong>Fluxo de um cálculo:</strong> o agente interpreta o enunciado → chama a ferramenta MCP →</p>
+<p><code>solve_*</code> roda o cálculo no núcleo Python → a validação obrigatória verifica unidades,</p>
+<p>física, norma e equilíbrio → o memorial é gerado com o disclaimer → o agente explica cada</p>
+<p>etapa e só apresenta como solução final se a validação aprovou.</p>
+<p>Detalhes em <a href="docs/01-arquitetura.md"><code>docs/01-arquitetura.md</code></a>.</p>
+<h2>Domínios e cálculos</h2>
+<p>18 cálculos, cada um com um orquestrador <code>solve_*</code> (a fronteira testável em</p>
+<p><code>lib/service.py</code>) e uma ferramenta MCP correspondente. Resumo por domínio:</p>
+<table>
+<tr><th>Domínio</th><th>Cálculos</th><th>Normas / métodos</th></tr>
+<tr><th>**Concreto armado**</th><th>viga (flexão), pilar (2ª ordem), sapata isolada, laje 1 e 2 direções</th><th>NBR 6118:2014, NBR 6122</th></tr>
+<tr><th>**Geotecnia / fundações**</th><th>capacidade de carga, recalque (elástico/adensamento), empuxo (Rankine/Coulomb), estaca por SPT</th><th>Vesic, Terzaghi, Aoki-Velloso × Décourt-Quaresma</th></tr>
+<tr><th>**Hidráulica / saneamento**</th><th>conduto forçado, canal aberto, perda de carga</th><th>Hazen-Williams, Darcy-Weisbach, Manning</th></tr>
+<tr><th>**Estruturas metálicas**</th><th>barra comprimida, ligação parafusada, solda de filete</th><th>NBR 8800:2008</th></tr>
+<tr><th>**Pavimentação / terra / taludes**</th><th>pavimento flexível, balanço corte/aterro, talude (infinito/Fellenius)</th><th>DNER/DNIT, NBR 11682</th></tr>
+<tr><th>**Orçamento**</th><th>custo direto + BDI</th><th>base tipo SINAPI (amostra)</th></tr>
+<tr><th>**Suporte**</th><th>cargas, combinações, consulta/interpolação de norma, memória de projeto, relatório</th><th>NBR 6120, NBR 8681</th></tr>
+</table>
+<p>➡️ <strong>Lista exaustiva</strong> (com cada <code>solve_*</code>, ferramenta MCP e norma): consulte o</p>
+<p><a href="docs/14-catalogo-calculos.md"><strong>Catálogo de Cálculos</strong> — <code>docs/14-catalogo-calculos.md</code></a>.</p>
+<p>A fonte de verdade que o agente consulta em tempo de execução é a ferramenta MCP</p>
+<p><code>listar_capacidades</code>.</p>
+<h2>Início rápido</h2>
+<p>Pré-requisito: <a href="https://docs.astral.sh/uv/"><code>uv</code></a> (gerenciador de pacotes Python).</p>
+<pre>
+# 1. Instalar dependências (inclui as de desenvolvimento: pytest, ruff)
+uv sync --extra dev
+
+# 2. Rodar a suíte de testes
+uv run pytest -q                       # 359 testes
+
+# 3. Conferir a engine ponta a ponta (sem subir o servidor)
+uv run python mcp/calc-server/server.py --selftest   # -&gt; SELFTEST OK
+
+# 4. Iniciar o MCP server de cálculos (stdio)
+uv run python mcp/calc-server/server.py
+
+# 5. Abrir o Claude Code neste diretório
+claude
+</pre>
+<h2>Como usar</h2>
+<h3>a) Via Claude Code (linguagem natural)</h3>
+<p>Com o MCP server conectado, peça em português:</p>
+<p>> *"Dimensione uma viga 25×50 cm de concreto C30, vão 5 m, carga permanente 10 kN/m e</p>
+<p>> variável 10 kN/m."*</p>
+<p>O agente <code>orchestrator</code> roteia para o agente <code>concrete</code>, que chama a ferramenta MCP</p>
+<p><code>dimensionar_viga_retangular</code>, e devolve o memorial completo (esforços, x/d, armadura,</p>
+<p>detalhamento), a validação e o aviso de responsabilidade.</p>
+<h3>b) Via Python (a engine direto)</h3>
+<p>Todo cálculo é uma função <code>solve_*</code> em <code>lib/service.py</code> que devolve o <strong>bundle padrão</strong>:</p>
+<pre>
+from lib.service import solve_rectangular_beam
+
+bundle = solve_rectangular_beam(
+    b_cm=25, h_cm=50, fck_mpa=30, fyk_mpa=500,
+    vao_m=5.0, g_knm=10, q_knm=10,
+)
+
+bundle[&quot;aprovado&quot;]               # True  (== bundle[&quot;validacao&quot;][&quot;passed&quot;])
+bundle[&quot;resultado&quot;][&quot;as_adopted_cm2&quot;]   # área de aço adotada
+print(bundle[&quot;memorial_markdown&quot;])      # memorial completo, em Markdown
+</pre>
+<p>O <strong>contrato comum</strong> de todo <code>solve_*</code>:</p>
+<pre>
+{
+  &quot;resultado&quot;:         { ... },        # model_dump() do resultado Pydantic
+  &quot;validacao&quot;:         { &quot;passed&quot;: bool, &quot;checks&quot;: [...], &quot;warnings&quot;: [...] },
+  &quot;memorial_markdown&quot;: &quot;# Memorial — ... (termina com o aviso de responsabilidade)&quot;,
+  &quot;aviso&quot;:             &quot;⚠️ RESPONSABILIDADE TÉCNICA ... Lei 6.496/77 ...&quot;,
+  &quot;aprovado&quot;:          bool,           # == validacao.passed
+}
+</pre>
+<p>Quando <code>aprovado</code> é <code>False</code>, o resultado <strong>não</strong> deve ser apresentado como solução final:</p>
+<p>o agente aponta o que reprovou (em <code>validacao.checks</code>) e orienta o ajuste.</p>
+<h3>c) Exemplos prontos</h3>
+<p>A pasta <a href="examples/"><code>examples/</code></a> traz casos resolvidos pela própria engine (cada um com</p>
+<p><code>README.md</code> do problema + <code>solution.md</code> gerado): <code>viga-simples</code>, <code>pilar-esbelto</code>,</p>
+<p><code>sapata-isolada</code>, <code>muro-arrimo</code>, <code>estaca-spt</code>, <code>rede-agua</code>, <code>pilar-metalico</code>,</p>
+<p><code>ligacao-parafusada</code>, <code>pavimento-flexivel</code>, <code>terraplenagem</code>, <code>talude</code>, <code>orcamento-viga</code>.</p>
+<h2>Pipeline de validação</h2>
+<p><strong>Nenhum resultado é apresentado sem passar pela validação</strong> (<code>lib/validators/</code>, sem LLM):</p>
+<p>1. <strong>Unidades</strong> — consistência dimensional recomputada com <code>pint</code>.</p>
+<p>2. <strong>Física</strong> — faixas razoáveis (ex.: <code>fck ∈ [10, 100] MPa</code>, <code>x/d ≤ 0,628</code>, <code>σ_solo</code> plausível).</p>
+<p>3. <strong>Normativa</strong> — limites prescritos (ex.: <code>As ≥ As,mín</code>, <code>As ≤ As,máx</code>, ductilidade, FS).</p>
+<p>4. <strong>Equilíbrio</strong> — somatório de forças/momentos (ex.: <code>Rcc ≈ Rst</code> na seção).</p>
+<p>Cada verificação devolve <code>ok</code> / <code>warning</code> / <code>fail</code>; um único <code>fail</code> reprova o cálculo.</p>
+<p>Detalhes em <a href="docs/08-validacao-calculos.md"><code>docs/08-validacao-calculos.md</code></a>.</p>
+<h2>Responsabilidade técnica</h2>
+<p>Todo memorial termina com o aviso obrigatório:</p>
+<p>> ⚠️ <strong>RESPONSABILIDADE TÉCNICA</strong> — Este cálculo é uma ferramenta de suporte à decisão de</p>
+<p>> engenharia. A responsabilidade técnica e legal é exclusiva do engenheiro responsável</p>
+<p>> pelo projeto, formalizada via ART (Anotação de Responsabilidade Técnica), conforme a</p>
+<p>> <strong>Lei 6.496/77</strong>, a <strong>Lei 5.194/66</strong> e a Resolução CONFEA/CREA vigente.</p>
+<p>No Brasil a responsabilidade é sempre de um profissional habilitado e nomeado via <strong>ART</strong> —</p>
+<p>nunca de um software. O disclaimer <strong>não transfere nem reduz</strong> essa responsabilidade; só</p>
+<p>explicita o que a lei já determina.</p>
+<h2>Estrutura do projeto</h2>
+<pre>
+inemaengenhariacivil/
+├── lib/                       # engine de cálculo (Python determinístico)
+│   ├── units/registry.py      # registry pint compartilhado + verificação dimensional
+│   ├── concrete/              # beams, columns, slabs, footings
+│   ├── structural/            # loads (NBR 6120), combinations (NBR 8681)
+│   ├── geotechnical/          # bearing_capacity, settlement, earth_pressure, piles, slope_stability
+│   ├── hydraulic/             # pipe_flow, open_channel, head_loss
+│   ├── steel/                 # profiles, stability, connections (NBR 8800)
+│   ├── pavement/ · earthwork/ # pavimento flexível · volumes/terraplenagem
+│   ├── budget/                # base SINAPI (amostra) + montagem com BDI
+│   ├── projects/store.py      # memória por projeto (JSON)
+│   ├── norms/search.py        # busca léxica em tabelas de norma
+│   ├── math/interpolation.py  # interpolação de tabelas (sem extrapolar)
+│   ├── validators/            # pipeline de validação (units/física/norma/equilíbrio)
+│   ├── reporting/             # disclaimer, memorial, relatório, export Excel/PDF
+│   └── service.py             # orquestradores solve_* (fronteira testável)
+├── mcp/calc-server/server.py  # MCP server (ferramentas finas) + --selftest
+├── agents/                    # SKILL.md por agente (orchestrator + domínios)
+├── normas/                    # NBR 6118/6120/6122/7190/8800 (READMEs + tabelas JSON)
+├── data/sinapi_amostra.csv    # base de preços ILUSTRATIVA
+├── docs/                      # arquitetura, validação, fases, catálogo, viabilidade…
+├── examples/                  # casos resolvidos pela engine (README + solution.md)
+├── templates/ · checklists/ · workflows/
+└── tests/                     # unit/ (núcleos) + integration/ (E2E por domínio)
+</pre>
+<h2>Agentes</h2>
+<p>Os agentes vivem em <code>agents/<nome>/SKILL.md</code> (prompt + frontmatter). O <strong><code>orchestrator</code></strong> é</p>
+<p>o ponto de entrada: lê o pedido, identifica o domínio e roteia para o especialista.</p>
+<p>Especialistas: <code>concrete</code>, <code>foundations</code>, <code>loads</code>, <code>review</code>, <code>retaining-walls</code>,</p>
+<p><code>water-supply</code>, <code>sewage</code>, <code>steel</code>, <code>norms</code>, <code>budget</code>, <code>report</code>, <code>pavement</code>, <code>earthwork</code>,</p>
+<p><code>slope-stability</code>. Todos seguem o mesmo contrato: **interpretar, chamar a ferramenta MCP,</p>
+<p>explicar, validar e nunca inventar número**. Como criar um agente:</p>
+<p><a href="docs/10-como-adicionar-agente.md"><code>docs/10-como-adicionar-agente.md</code></a>.</p>
+<h2>Testes e qualidade</h2>
+<pre>
+uv run pytest -q                                  # 359 testes (unit + E2E)
+uv run ruff check lib mcp tests                   # lint
+uv run python mcp/calc-server/server.py --selftest  # smoke da engine ponta a ponta
+</pre>
+<ul>
+<li><strong>TDD</strong> em todo o código: cada função nasceu de um teste que falhou primeiro, com o</li>
+</ul>
+<p>valor de referência <strong>calculado à mão</strong> no comentário e a cláusula normativa citada.</p>
+<ul>
+<li><strong><code>tests/unit/</code></strong> cobre cada núcleo de cálculo e validador; <strong><code>tests/integration/</code></strong> roda</li>
+</ul>
+<p>a pilha completa (<code>solve_*</code> → validação → memorial) para um caso aprovado de cada domínio</p>
+<p>e o ciclo de memória de projeto.</p>
+<h2>Como contribuir</h2>
+<p>Adicionar um cálculo é uma <strong>fatia vertical</strong>: núcleo Pydantic + validador + memorial +</p>
+<p><code>solve_*</code> no service + ferramenta MCP + <code>SKILL.md</code> do agente — <strong>tudo com TDD</strong>. O passo a</p>
+<p>passo está em <a href="CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> e</p>
+<p><a href="docs/11-como-adicionar-skill.md"><code>docs/11-como-adicionar-skill.md</code></a>.</p>
+<h2>Limitações</h2>
+<p>A engine usa <strong>métodos consagrados, porém simplificados e documentados</strong>. Hoje ficam</p>
+<p><strong>fora de escopo</strong> (o agente se abstém):</p>
+<ul>
+<li>concreto <strong>protendido</strong>, <strong>madeira</strong> (NBR 7190), <strong>alvenaria estrutural</strong>;</li>
+<li>pilar com <code>λ > 90</code>, armadura dupla de viga, cisalhamento/flecha (ELS) de viga;</li>
+<li>lajes com engaste (só apoios simples), flambagem local de aço (<code>Q ≠ 1</code>), FLT;</li>
+<li>estabilidade de talude por <strong>Bishop/Morgenstern-Price</strong> (só infinito e Fellenius);</li>
+<li>pavimento <strong>rígido</strong>/mecanístico; dinâmica/sísmica.</li>
+</ul>
+<p>Os preços da base SINAPI são <strong>amostra ilustrativa</strong> (<code>data/sinapi_amostra.csv</code>) e devem</p>
+<p>ser substituídos pela tabela vigente/regional. A busca em normas é <strong>léxica</strong>, não semântica.</p>
+<h2>Roadmap (fases)</h2>
+<p>Todas as fases do plano (<a href="docs/06-fases-implementacao.md"><code>docs/06-fases-implementacao.md</code></a>)</p>
+<p>estão <strong>concluídas</strong>:</p>
+<table>
+<tr><th>Versão</th><th>Fase</th><th>Entrega</th></tr>
+<tr><th>v0.1.0</th><th>1 — Fundação</th><th>viga de concreto + validação + MCP</th></tr>
+<tr><th>v0.2.0</th><th>2 — Estrutural</th><th>pilares, lajes, sapatas, cargas, combinações, exports</th></tr>
+<tr><th>v0.3.0</th><th>3 — Geo + Hidro</th><th>capacidade/recalque/empuxo/estacas + condutos/canal/perdas</th></tr>
+<tr><th>v0.4.0</th><th>4 — Orçamento + Docs</th><th>SINAPI + BDI, memória de projeto, relatório</th></tr>
+<tr><th>v0.5.0</th><th>5 — Normas + Metálicas</th><th>NBR 8800, consulta normativa, interpolação</th></tr>
+<tr><th>**v1.0.0**</th><th>6 — Polimento</th><th>pavimento/terra/taludes + E2E + docs completas</th></tr>
+</table>
+<h2>Referências normativas</h2>
+<p>NBR 6118:2014 (concreto), NBR 6120:2019 (ações), NBR 6122 (fundações), NBR 7190 (madeira —</p>
+<p>estrutura prevista), NBR 8800:2008 (aço), NBR 8681 (combinações), NBR 11682 (taludes),</p>
+<p>DNER/DNIT (pavimentação). As tabelas usadas estão em <code>normas/<NORMA>/tables/*.json</code>.</p>
+<h2>Licença</h2>
+<p>Uso interno ARCKHÉ AI Engenharia Civil.</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-engenhariacivil">arckhe-engenhariacivil</a></div>
+</body>
+</html>

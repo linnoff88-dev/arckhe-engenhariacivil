@@ -1,4 +1,4 @@
-# Guia de Contribuição — INEMA Engenharia Civil
+# Guia de Contribuição — ARCKHÉ AI Engenharia Civil
 
 Obrigado por contribuir. Esta plataforma calcula coisas que sustentam estruturas reais,
 então a barra de qualidade é alta e algumas regras são **inegociáveis**. Leia este guia

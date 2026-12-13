@@ -1,4 +1,4 @@
-# INEMA Engenharia Civil — Configuração Claude Code
+# ARCKHÉ AI Engenharia Civil — Configuração Claude Code
 
 ## Projeto
 
