@@ -1,5 +1,5 @@
 # ARCKHÉ AI Engenharia Civil — Plataforma de Agentes de IA
-[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-engenhariacivil/)
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-engenhariacivil/guia/)
 
 
 Plataforma de **agentes de IA para cálculos de engenharia civil**, construída sobre
